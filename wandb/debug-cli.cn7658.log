@@ -1,0 +1,441 @@
+2024-11-19 17:01:38 INFO open for scan: /home/cn7658/cos397/wandb/offline-run-20241119_165629-vp8krj3j/run-vp8krj3j.wandb
+2024-11-19 17:01:39 ERROR 403 response executing GraphQL.
+2024-11-19 17:01:39 ERROR {"errors":[{"message":"permission denied","path":["upsertBucket"],"extensions":{"code":"PERMISSION_ERROR"}}],"data":{"upsertBucket":null}}
+2024-11-19 17:01:39 ERROR It appears that you do not have permission to access the requested resource. Please reach out to the project owner to grant you access. If you have the correct permissions, verify that there are no issues with your networking setup.(Error 403: Forbidden)
+Traceback (most recent call last):
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/lib/retry.py", line 131, in __call__
+    result = self._call_fn(*args, **kwargs)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/internal/internal_api.py", line 345, in execute
+    return self.client.execute(*args, **kwargs)  # type: ignore
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/vendor/gql-0.2.0/wandb_gql/client.py", line 52, in execute
+    result = self._get_result(document, *args, **kwargs)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/vendor/gql-0.2.0/wandb_gql/client.py", line 60, in _get_result
+    return self.transport.execute(document, *args, **kwargs)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/lib/gql_request.py", line 59, in execute
+    request.raise_for_status()
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.wandb.ai/graphql
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/internal/sender.py", line 1019, in send_run
+    server_run = self._init_run(run, config_value_dict)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/internal/sender.py", line 1091, in _init_run
+    server_run, inserted, server_messages = self._api.upsert_run(
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/apis/normalize.py", line 73, in wrapper
+    raise err
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/apis/normalize.py", line 41, in wrapper
+    return func(*args, **kwargs)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/internal/internal_api.py", line 2224, in upsert_run
+    response = self.gql(
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/internal/internal_api.py", line 317, in gql
+    ret = self._retry_gql(
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/sdk/lib/retry.py", line 147, in __call__
+    retry_timedelta_triggered = check_retry_fn(e)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/util.py", line 968, in check_retry_fn
+    return fallback_retry_fn(e)
+  File "/home/cn7658/.conda/envs/jaxmarl_final/lib/python3.10/site-packages/wandb/util.py", line 910, in no_retry_auth
+    raise CommError(
+wandb.errors.CommError: It appears that you do not have permission to access the requested resource. Please reach out to the project owner to grant you access. If you have the correct permissions, verify that there are no issues with your networking setup.(Error 403: Forbidden)
+2024-11-19 17:01:39 INFO saving file wandb-metadata.json with policy now
+2024-11-19 17:01:39 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 17:01:39 INFO saving file diff.patch with policy now
+2024-11-19 17:01:39 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:01:39 INFO handling exit code: 255
+2024-11-19 17:01:39 INFO handling runtime: 208
+2024-11-19 17:01:39 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:01:39 INFO send defer
+2024-11-19 17:01:39 INFO handle sender defer: 0
+2024-11-19 17:01:39 INFO send defer: 1
+2024-11-19 17:01:39 INFO handle sender defer: 1
+2024-11-19 17:01:39 INFO send defer: 2
+2024-11-19 17:01:39 INFO handle sender defer: 2
+2024-11-19 17:01:39 INFO send defer: 3
+2024-11-19 17:01:39 INFO handle sender defer: 3
+2024-11-19 17:01:39 INFO send defer: 4
+2024-11-19 17:01:39 INFO handle sender defer: 4
+2024-11-19 17:01:39 INFO send defer: 5
+2024-11-19 17:01:39 INFO handle sender defer: 5
+2024-11-19 17:01:39 INFO send defer: 6
+2024-11-19 17:01:39 INFO handle sender defer: 6
+2024-11-19 17:01:39 INFO send defer: 7
+2024-11-19 17:01:39 INFO handle sender defer: 7
+2024-11-19 17:01:39 INFO send defer: 8
+2024-11-19 17:01:39 INFO handle sender defer: 8
+2024-11-19 17:01:39 INFO Attempting to build job artifact
+2024-11-19 17:01:39 WARNING No requirements.txt found, not creating job artifact. See https://docs.wandb.ai/guides/launch/create-job
+2024-11-19 17:01:39 INFO send defer: 9
+2024-11-19 17:01:39 INFO handle sender defer: 9
+2024-11-19 17:01:39 INFO send defer: 10
+2024-11-19 17:01:39 INFO handle sender defer: 10
+2024-11-19 17:01:39 INFO send defer: 11
+2024-11-19 17:01:39 INFO handle sender defer: 11
+2024-11-19 17:01:39 INFO send defer: 12
+2024-11-19 17:01:39 INFO handle sender defer: 12
+2024-11-19 17:01:39 INFO send defer: 13
+2024-11-19 17:01:39 INFO handle sender defer: 13
+2024-11-19 17:01:39 INFO send defer: 14
+2024-11-19 17:01:39 INFO handle sender defer: 14
+2024-11-19 17:01:39 INFO shutting down sender
+2024-11-19 17:16:35 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-n34j0877.wandb
+2024-11-19 17:16:35 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:16:35 INFO run started: n34j0877 with start time 1732054343.678731
+2024-11-19 17:16:35 INFO saving file wandb-metadata.json with policy now
+2024-11-19 17:16:35 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 17:16:35 INFO saving file diff.patch with policy now
+2024-11-19 17:16:35 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:16:35 INFO handling exit code: 255
+2024-11-19 17:16:35 INFO handling runtime: 228
+2024-11-19 17:16:35 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:16:35 INFO send defer
+2024-11-19 17:16:35 INFO handle sender defer: 0
+2024-11-19 17:16:35 INFO send defer: 1
+2024-11-19 17:16:35 INFO handle sender defer: 1
+2024-11-19 17:16:35 INFO send defer: 2
+2024-11-19 17:16:35 INFO handle sender defer: 2
+2024-11-19 17:16:35 INFO send defer: 3
+2024-11-19 17:16:35 INFO handle sender defer: 3
+2024-11-19 17:16:35 INFO send defer: 4
+2024-11-19 17:16:35 INFO handle sender defer: 4
+2024-11-19 17:16:35 INFO send defer: 5
+2024-11-19 17:16:35 INFO handle sender defer: 5
+2024-11-19 17:16:35 INFO send defer: 6
+2024-11-19 17:16:35 INFO handle sender defer: 6
+2024-11-19 17:16:35 INFO send defer: 7
+2024-11-19 17:16:35 INFO handle sender defer: 7
+2024-11-19 17:16:35 INFO Uploaded file /tmp/tmpfkgm3ur2wandb/5fo0sn62-diff.patch
+2024-11-19 17:16:35 INFO Uploaded file /tmp/tmpfkgm3ur2wandb/4keuxjtk-wandb-metadata.json
+2024-11-19 17:16:35 INFO Uploaded file /tmp/tmpfkgm3ur2wandb/l63rem30-code/train_crl_marl.py
+2024-11-19 17:16:36 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/wandb-summary.json
+2024-11-19 17:16:36 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 17:16:36 INFO file/dir created: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:16:38 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:16:39 INFO send defer: 8
+2024-11-19 17:16:39 INFO handle sender defer: 8
+2024-11-19 17:16:39 INFO Attempting to build job artifact
+2024-11-19 17:16:39 WARNING No requirements.txt found, not creating job artifact. See https://docs.wandb.ai/guides/launch/create-job
+2024-11-19 17:16:39 INFO send defer: 9
+2024-11-19 17:16:39 INFO handle sender defer: 9
+2024-11-19 17:16:39 INFO shutting down directory watcher
+2024-11-19 17:16:40 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:16:40 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-summary.json wandb-summary.json
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 17:16:40 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 17:16:40 INFO send defer: 10
+2024-11-19 17:16:40 INFO handle sender defer: 10
+2024-11-19 17:16:40 INFO shutting down file pusher
+2024-11-19 17:16:40 INFO shutting down sender
+2024-11-19 17:16:40 INFO shutting down file pusher
+2024-11-19 17:16:40 INFO waiting for file pusher
+2024-11-19 17:16:40 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 17:16:40 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/wandb-summary.json
+2024-11-19 17:16:40 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:16:40 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 17:16:40 INFO send defer: 11
+2024-11-19 17:16:40 INFO file stream finish called
+2024-11-19 17:16:41 INFO file stream finish is done
+2024-11-19 17:45:16 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-yuv6rxh9.wandb
+2024-11-19 17:45:16 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:45:16 INFO run started: yuv6rxh9 with start time 1732056082.457676
+2024-11-19 17:45:16 INFO saving file wandb-metadata.json with policy now
+2024-11-19 17:45:16 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 17:45:16 INFO saving file diff.patch with policy now
+2024-11-19 17:45:16 INFO saving file upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch with policy now
+2024-11-19 17:45:16 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:45:16 INFO handling exit code: 255
+2024-11-19 17:45:16 INFO handling runtime: 182
+2024-11-19 17:45:16 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:45:16 INFO send defer
+2024-11-19 17:45:16 INFO handle sender defer: 0
+2024-11-19 17:45:16 INFO send defer: 1
+2024-11-19 17:45:16 INFO handle sender defer: 1
+2024-11-19 17:45:16 INFO send defer: 2
+2024-11-19 17:45:16 INFO handle sender defer: 2
+2024-11-19 17:45:16 INFO send defer: 3
+2024-11-19 17:45:16 INFO handle sender defer: 3
+2024-11-19 17:45:16 INFO send defer: 4
+2024-11-19 17:45:16 INFO handle sender defer: 4
+2024-11-19 17:45:16 INFO send defer: 5
+2024-11-19 17:45:16 INFO handle sender defer: 5
+2024-11-19 17:45:16 INFO send defer: 6
+2024-11-19 17:45:16 INFO handle sender defer: 6
+2024-11-19 17:45:16 INFO send defer: 7
+2024-11-19 17:45:16 INFO handle sender defer: 7
+2024-11-19 17:45:16 INFO Uploaded file /tmp/tmpkkp3ihxswandb/zs5rzzes-diff.patch
+2024-11-19 17:45:16 INFO Uploaded file /tmp/tmpkkp3ihxswandb/0qpws2ur-code/train_crl_marl.py
+2024-11-19 17:45:16 INFO Uploaded file /tmp/tmpkkp3ihxswandb/f898gi4l-wandb-metadata.json
+2024-11-19 17:45:16 INFO Uploaded file /tmp/tmpkkp3ihxswandb/xle2qljf-upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:45:17 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/wandb-summary.json
+2024-11-19 17:45:17 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 17:45:17 INFO file/dir created: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:45:19 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:45:20 INFO send defer: 8
+2024-11-19 17:45:20 INFO handle sender defer: 8
+2024-11-19 17:45:20 INFO Attempting to build job artifact
+2024-11-19 17:45:20 WARNING No requirements.txt found, not creating job artifact. See https://docs.wandb.ai/guides/launch/create-job
+2024-11-19 17:45:20 INFO send defer: 9
+2024-11-19 17:45:20 INFO handle sender defer: 9
+2024-11-19 17:45:20 INFO shutting down directory watcher
+2024-11-19 17:45:21 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:45:21 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-summary.json wandb-summary.json
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 17:45:21 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 17:45:21 INFO send defer: 10
+2024-11-19 17:45:21 INFO handle sender defer: 10
+2024-11-19 17:45:21 INFO shutting down file pusher
+2024-11-19 17:45:21 INFO shutting down sender
+2024-11-19 17:45:21 INFO shutting down file pusher
+2024-11-19 17:45:21 INFO waiting for file pusher
+2024-11-19 17:45:21 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:45:21 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/wandb-summary.json
+2024-11-19 17:45:21 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 17:45:21 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 17:45:21 INFO send defer: 11
+2024-11-19 17:45:21 INFO file stream finish called
+2024-11-19 17:45:22 INFO file stream finish is done
+2024-11-19 17:47:00 INFO open for scan: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/run-yuv6rxh9.wandb
+2024-11-19 17:47:01 INFO watching files in: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files
+2024-11-19 17:47:01 INFO run started: yuv6rxh9 with start time 1732056082.457676
+2024-11-19 17:47:01 INFO saving file wandb-metadata.json with policy now
+2024-11-19 17:47:01 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 17:47:01 INFO saving file diff.patch with policy now
+2024-11-19 17:47:01 INFO saving file upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch with policy now
+2024-11-19 17:47:01 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:47:01 INFO handling exit code: 255
+2024-11-19 17:47:01 INFO handling runtime: 182
+2024-11-19 17:47:01 INFO saving file wandb-summary.json with policy end
+2024-11-19 17:47:01 INFO send defer
+2024-11-19 17:47:01 INFO handle sender defer: 0
+2024-11-19 17:47:01 INFO send defer: 1
+2024-11-19 17:47:01 INFO handle sender defer: 1
+2024-11-19 17:47:01 INFO send defer: 2
+2024-11-19 17:47:01 INFO handle sender defer: 2
+2024-11-19 17:47:01 INFO send defer: 3
+2024-11-19 17:47:01 INFO handle sender defer: 3
+2024-11-19 17:47:01 INFO send defer: 4
+2024-11-19 17:47:01 INFO handle sender defer: 4
+2024-11-19 17:47:01 INFO send defer: 5
+2024-11-19 17:47:01 INFO handle sender defer: 5
+2024-11-19 17:47:01 INFO send defer: 6
+2024-11-19 17:47:01 INFO handle sender defer: 6
+2024-11-19 17:47:01 INFO send defer: 7
+2024-11-19 17:47:01 INFO handle sender defer: 7
+2024-11-19 17:47:01 INFO Uploaded file /tmp/tmpmsf1wfs0wandb/kgoykw6s-diff.patch
+2024-11-19 17:47:01 INFO Uploaded file /tmp/tmpmsf1wfs0wandb/1zh3g73h-wandb-metadata.json
+2024-11-19 17:47:01 INFO Uploaded file /tmp/tmpmsf1wfs0wandb/3kt2gw2c-upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:47:01 INFO Uploaded file /tmp/tmpmsf1wfs0wandb/29u0ptf2-code/train_crl_marl.py
+2024-11-19 17:47:02 INFO file/dir modified: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/wandb-summary.json
+2024-11-19 17:47:02 INFO file/dir modified: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/config.yaml
+2024-11-19 17:47:02 INFO file/dir modified: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/output.log
+2024-11-19 17:47:04 INFO file/dir modified: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/output.log
+2024-11-19 17:47:05 INFO send defer: 8
+2024-11-19 17:47:05 INFO handle sender defer: 8
+2024-11-19 17:47:05 INFO Attempting to build job artifact
+2024-11-19 17:47:05 WARNING No requirements.txt found, not creating job artifact. See https://docs.wandb.ai/guides/launch/create-job
+2024-11-19 17:47:05 INFO send defer: 9
+2024-11-19 17:47:05 INFO handle sender defer: 9
+2024-11-19 17:47:05 INFO shutting down directory watcher
+2024-11-19 17:47:06 INFO file/dir modified: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/output.log
+2024-11-19 17:47:06 INFO scan: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/diff.patch diff.patch
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/wandb-summary.json wandb-summary.json
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/config.yaml config.yaml
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/output.log output.log
+2024-11-19 17:47:06 INFO scan save: /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 17:47:06 INFO send defer: 10
+2024-11-19 17:47:06 INFO handle sender defer: 10
+2024-11-19 17:47:06 INFO shutting down file pusher
+2024-11-19 17:47:06 INFO shutting down sender
+2024-11-19 17:47:06 INFO shutting down file pusher
+2024-11-19 17:47:06 INFO waiting for file pusher
+2024-11-19 17:47:06 INFO Uploaded file /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/output.log
+2024-11-19 17:47:06 INFO Uploaded file /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/wandb-summary.json
+2024-11-19 17:47:06 INFO Uploaded file /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/config.yaml
+2024-11-19 17:47:06 INFO Uploaded file /home/cn7658/cos397/wandb/offline-run-20241119_174122-yuv6rxh9/files/conda-environment.yaml
+2024-11-19 17:47:06 INFO send defer: 11
+2024-11-19 17:47:06 INFO file stream finish called
+2024-11-19 17:47:07 INFO file stream finish is done
+2024-11-19 17:51:33 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-un1vbs8s.wandb
+2024-11-19 17:51:34 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:51:34 INFO run started: un1vbs8s with start time 1732056519.812757
+2024-11-19 17:51:34 INFO saving file wandb-metadata.json with policy now
+2024-11-19 17:51:34 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 17:51:34 INFO saving file diff.patch with policy now
+2024-11-19 17:51:34 INFO saving file upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch with policy now
+2024-11-19 17:51:34 INFO shutting down sender
+2024-11-19 17:51:34 INFO Uploaded file /tmp/tmps7k9vyeuwandb/mw9dq9me-diff.patch
+2024-11-19 17:51:34 INFO Uploaded file /tmp/tmps7k9vyeuwandb/x7nauzw7-wandb-metadata.json
+2024-11-19 17:51:34 INFO Uploaded file /tmp/tmps7k9vyeuwandb/5bbhdxqe-code/train_crl_marl.py
+2024-11-19 17:51:34 INFO Uploaded file /tmp/tmps7k9vyeuwandb/39oq0mxr-upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:51:35 INFO file/dir created: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:51:36 INFO shutting down directory watcher
+2024-11-19 17:51:37 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:51:37 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 17:51:37 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 17:51:37 INFO shutting down file pusher
+2024-11-19 17:51:37 INFO waiting for file pusher
+2024-11-19 17:51:37 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 17:51:37 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 17:51:37 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:51:37 INFO file stream finish called
+2024-11-19 17:51:37 INFO file stream finish is done
+2024-11-19 17:52:04 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-un1vbs8s.wandb
+2024-11-19 17:52:04 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:52:04 INFO run started: un1vbs8s with start time 1732056519.812757
+2024-11-19 17:52:04 INFO saving file wandb-metadata.json with policy now
+2024-11-19 17:52:04 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 17:52:04 INFO saving file diff.patch with policy now
+2024-11-19 17:52:04 INFO saving file upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch with policy now
+2024-11-19 17:52:04 INFO shutting down sender
+2024-11-19 17:52:05 INFO Uploaded file /tmp/tmpy_t3599pwandb/dy2xig0m-wandb-metadata.json
+2024-11-19 17:52:05 INFO Uploaded file /tmp/tmpy_t3599pwandb/kgjba2c5-diff.patch
+2024-11-19 17:52:05 INFO Uploaded file /tmp/tmpy_t3599pwandb/4uktgy11-code/train_crl_marl.py
+2024-11-19 17:52:05 INFO Uploaded file /tmp/tmpy_t3599pwandb/zqqywjkd-upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:52:05 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:52:06 INFO shutting down directory watcher
+2024-11-19 17:52:07 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:52:07 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch upstream_diff_20d51a3233cb09dcb52dbd761b8cb8274b595683.patch
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 17:52:07 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 17:52:07 INFO shutting down file pusher
+2024-11-19 17:52:07 INFO waiting for file pusher
+2024-11-19 17:52:08 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 17:52:08 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 17:52:08 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 17:52:08 INFO file stream finish called
+2024-11-19 17:52:08 INFO file stream finish is done
+2024-11-19 18:14:06 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-hnhvtt4h.wandb
+2024-11-19 18:14:07 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:14:07 INFO run started: hnhvtt4h with start time 1732057913.704483
+2024-11-19 18:14:07 INFO saving file wandb-metadata.json with policy now
+2024-11-19 18:14:07 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 18:14:07 INFO saving file diff.patch with policy now
+2024-11-19 18:14:07 INFO shutting down sender
+2024-11-19 18:14:07 INFO Uploaded file /tmp/tmp79pwq6g3wandb/rz3qfy5b-wandb-metadata.json
+2024-11-19 18:14:07 INFO Uploaded file /tmp/tmp79pwq6g3wandb/8q7fx93x-diff.patch
+2024-11-19 18:14:07 INFO Uploaded file /tmp/tmp79pwq6g3wandb/4mubep02-code/train_crl_marl.py
+2024-11-19 18:14:08 INFO file/dir created: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:14:09 INFO shutting down directory watcher
+2024-11-19 18:14:10 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:14:10 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:14:10 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 18:14:10 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 18:14:10 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 18:14:10 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 18:14:10 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 18:14:10 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 18:14:10 INFO shutting down file pusher
+2024-11-19 18:14:10 INFO waiting for file pusher
+2024-11-19 18:14:10 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 18:14:10 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:14:10 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 18:14:10 INFO file stream finish called
+2024-11-19 18:14:10 INFO file stream finish is done
+2024-11-19 18:15:05 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-hnhvtt4h.wandb
+2024-11-19 18:15:05 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:15:05 INFO run started: hnhvtt4h with start time 1732057913.704483
+2024-11-19 18:15:05 INFO saving file wandb-metadata.json with policy now
+2024-11-19 18:15:05 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 18:15:05 INFO saving file diff.patch with policy now
+2024-11-19 18:15:05 INFO shutting down sender
+2024-11-19 18:15:06 INFO Uploaded file /tmp/tmp1881iet4wandb/5djild8c-diff.patch
+2024-11-19 18:15:06 INFO Uploaded file /tmp/tmp1881iet4wandb/mq4dpgqb-wandb-metadata.json
+2024-11-19 18:15:06 INFO Uploaded file /tmp/tmp1881iet4wandb/rrbi4pmc-code/train_crl_marl.py
+2024-11-19 18:15:06 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:15:07 INFO shutting down directory watcher
+2024-11-19 18:15:08 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:15:08 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:15:08 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 18:15:08 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 18:15:08 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 18:15:08 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 18:15:08 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 18:15:08 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 18:15:08 INFO shutting down file pusher
+2024-11-19 18:15:08 INFO waiting for file pusher
+2024-11-19 18:15:09 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 18:15:09 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 18:15:09 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:15:09 INFO file stream finish called
+2024-11-19 18:15:09 INFO file stream finish is done
+2024-11-19 18:17:08 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-hnhvtt4h.wandb
+2024-11-19 18:17:08 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:17:08 INFO run started: hnhvtt4h with start time 1732057913.704483
+2024-11-19 18:17:08 INFO saving file wandb-metadata.json with policy now
+2024-11-19 18:17:08 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 18:17:08 INFO saving file diff.patch with policy now
+2024-11-19 18:17:08 INFO shutting down sender
+2024-11-19 18:17:09 INFO Uploaded file /tmp/tmp0tq8v9vxwandb/vfvgbg67-wandb-metadata.json
+2024-11-19 18:17:09 INFO Uploaded file /tmp/tmp0tq8v9vxwandb/14wv1e3f-code/train_crl_marl.py
+2024-11-19 18:17:09 INFO Uploaded file /tmp/tmp0tq8v9vxwandb/uctgegdm-diff.patch
+2024-11-19 18:17:09 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:17:10 INFO shutting down directory watcher
+2024-11-19 18:17:11 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:17:11 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:17:11 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 18:17:11 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 18:17:11 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 18:17:11 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 18:17:11 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 18:17:11 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 18:17:11 INFO shutting down file pusher
+2024-11-19 18:17:11 INFO waiting for file pusher
+2024-11-19 18:17:12 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:17:12 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 18:17:12 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 18:17:12 INFO file stream finish called
+2024-11-19 18:17:12 INFO file stream finish is done
+2024-11-19 18:19:27 INFO open for scan: /home/cn7658/cos397/wandb/latest-run/run-hnhvtt4h.wandb
+2024-11-19 18:19:27 INFO watching files in: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:19:27 INFO run started: hnhvtt4h with start time 1732057913.704483
+2024-11-19 18:19:27 INFO saving file wandb-metadata.json with policy now
+2024-11-19 18:19:27 INFO saving file code/train_crl_marl.py with policy now
+2024-11-19 18:19:27 INFO saving file diff.patch with policy now
+2024-11-19 18:19:27 INFO shutting down sender
+2024-11-19 18:19:27 INFO Uploaded file /tmp/tmp5cdyc59dwandb/jhe3ixhc-wandb-metadata.json
+2024-11-19 18:19:27 INFO Uploaded file /tmp/tmp5cdyc59dwandb/53gzyr7q-diff.patch
+2024-11-19 18:19:27 INFO Uploaded file /tmp/tmp5cdyc59dwandb/3jjxov5v-code/train_crl_marl.py
+2024-11-19 18:19:28 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:19:29 INFO shutting down directory watcher
+2024-11-19 18:19:30 INFO file/dir modified: /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:19:30 INFO scan: /home/cn7658/cos397/wandb/latest-run/files
+2024-11-19 18:19:30 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml conda-environment.yaml
+2024-11-19 18:19:30 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/diff.patch diff.patch
+2024-11-19 18:19:30 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/wandb-metadata.json wandb-metadata.json
+2024-11-19 18:19:30 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/config.yaml config.yaml
+2024-11-19 18:19:30 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/output.log output.log
+2024-11-19 18:19:30 INFO scan save: /home/cn7658/cos397/wandb/latest-run/files/code/train_crl_marl.py code/train_crl_marl.py
+2024-11-19 18:19:30 INFO shutting down file pusher
+2024-11-19 18:19:30 INFO waiting for file pusher
+2024-11-19 18:19:30 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/conda-environment.yaml
+2024-11-19 18:19:30 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/config.yaml
+2024-11-19 18:19:30 INFO Uploaded file /home/cn7658/cos397/wandb/latest-run/files/output.log
+2024-11-19 18:19:31 INFO file stream finish called
+2024-11-19 18:19:31 INFO file stream finish is done

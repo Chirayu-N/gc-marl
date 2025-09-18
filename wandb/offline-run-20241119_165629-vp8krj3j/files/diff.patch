@@ -1,0 +1,13 @@
+diff --git a/train_crl_marl.py b/train_crl_marl.py
+index 13458a2..0454d4a 100644
+--- a/train_crl_marl.py
++++ b/train_crl_marl.py
+@@ -54,7 +54,7 @@ class Args:
+ 
+     #environment specific arguments
+     env_id: str = "mpe_tag_facmac"
+-    episode_length: int = 1000
++    episode_length: int = 101 # 1000
+     # to be filled in runtime
+     obs_dim: int = 0
+     goal_start_idx: int = 0

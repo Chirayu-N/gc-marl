@@ -1,0 +1,337 @@
+{
+    "os": "Linux-4.18.0-553.16.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.15",
+    "heartbeatAt": "2024-11-19T22:12:23.800893",
+    "startedAt": "2024-11-19T22:12:23.669111",
+    "docker": null,
+    "cuda": null,
+    "args": [
+        "--track",
+        "--wandb_mode",
+        "offline",
+        "--wandb_entity",
+        "chirayu-nimonkar-princeton-university",
+        "--wandb_project_name",
+        "TEST_WANDB",
+        "--checkpoint"
+    ],
+    "state": "running",
+    "program": "/home/cn7658/cos397/train_crl_marl.py",
+    "codePathLocal": "train_crl_marl.py",
+    "codePath": "train_crl_marl.py",
+    "git": {
+        "remote": "https://github.com/Chirayu-N/cos397.git",
+        "commit": "20d51a3233cb09dcb52dbd761b8cb8274b595683"
+    },
+    "email": null,
+    "root": "/home/cn7658/cos397",
+    "host": "adroit-h11g3",
+    "username": "cn7658",
+    "executable": "/home/cn7658/.conda/envs/jaxmarl_final/bin/python",
+    "cpu_count": 56,
+    "cpu_count_logical": 56,
+    "cpu_freq": {
+        "current": 3654.5822857142857,
+        "min": 3700.0,
+        "max": 3700.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 3503.939,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3675.975,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        },
+        {
+            "current": 3700.0,
+            "min": 3700.0,
+            "max": 3700.0
+        }
+    ],
+    "disk": {
+        "/": {
+            "total": 158.086669921875,
+            "used": 82.86043548583984
+        }
+    },
+    "gpu": "Tesla V100-PCIE-32GB",
+    "gpu_count": 1,
+    "gpu_devices": [
+        {
+            "name": "Tesla V100-PCIE-32GB",
+            "memory_total": 34359738368
+        }
+    ],
+    "memory": {
+        "total": 753.8556823730469
+    }
+}

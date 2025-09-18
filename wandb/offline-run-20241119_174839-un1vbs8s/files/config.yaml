@@ -1,0 +1,138 @@
+wandb_version: 1
+
+exp_name:
+  desc: null
+  value: train_crl_marl
+seed:
+  desc: null
+  value: 1
+torch_deterministic:
+  desc: null
+  value: true
+cuda:
+  desc: null
+  value: true
+track:
+  desc: null
+  value: true
+wandb_project_name:
+  desc: null
+  value: TEST_WANDB
+wandb_entity:
+  desc: null
+  value: chirayu-nimonkar-princeton-university
+wandb_mode:
+  desc: null
+  value: offline
+wandb_dir:
+  desc: null
+  value: .
+wandb_group:
+  desc: null
+  value: null
+capture_video:
+  desc: null
+  value: false
+checkpoint:
+  desc: null
+  value: true
+load_path:
+  desc: null
+  value: ''
+env_id:
+  desc: null
+  value: mpe_tag_facmac
+episode_length:
+  desc: null
+  value: 101
+obs_dim:
+  desc: null
+  value: 0
+goal_start_idx:
+  desc: null
+  value: 0
+goal_end_idx:
+  desc: null
+  value: 0
+num_agents:
+  desc: null
+  value: 0
+total_env_steps:
+  desc: null
+  value: 50000000
+num_epochs:
+  desc: null
+  value: 500
+num_envs:
+  desc: null
+  value: 256
+num_eval_envs:
+  desc: null
+  value: 64
+actor_lr:
+  desc: null
+  value: 0.0003
+critic_lr:
+  desc: null
+  value: 0.0003
+alpha_lr:
+  desc: null
+  value: 0.0003
+batch_size:
+  desc: null
+  value: 256
+gamma:
+  desc: null
+  value: 0.99
+logsumexp_penalty_coeff:
+  desc: null
+  value: 0.1
+max_replay_size:
+  desc: null
+  value: 10000
+min_replay_size:
+  desc: null
+  value: 1000
+unroll_length:
+  desc: null
+  value: 62
+env_steps_per_actor_step:
+  desc: null
+  value: 15872
+num_prefill_env_steps:
+  desc: null
+  value: 256000
+num_prefill_actor_steps:
+  desc: null
+  value: 17.0
+num_training_steps_per_epoch:
+  desc: null
+  value: 6
+num_envs_agents:
+  desc: null
+  value: 0
+_wandb:
+  desc: null
+  value:
+    code_path: code/train_crl_marl.py
+    python_version: 3.10.15
+    cli_version: 0.17.9
+    is_jupyter_run: false
+    is_kaggle_kernel: false
+    start_time: 1732056519
+    t:
+      1:
+      - 12
+      - 45
+      - 55
+      3:
+      - 4
+      - 13
+      - 16
+      - 23
+      - 42
+      4: 3.10.15
+      5: 0.17.9
+      8:
+      - 5
+      13: linux-x86_64

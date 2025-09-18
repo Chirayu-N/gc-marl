@@ -1,0 +1,43 @@
+diff --git a/__pycache__/evaluator.cpython-310.pyc b/__pycache__/evaluator.cpython-310.pyc
+index 31b9a81..3c0d9b2 100644
+Binary files a/__pycache__/evaluator.cpython-310.pyc and b/__pycache__/evaluator.cpython-310.pyc differ
+diff --git a/train_crl_marl.py b/train_crl_marl.py
+index c3f05bc..377ccdc 100644
+--- a/train_crl_marl.py
++++ b/train_crl_marl.py
+@@ -675,7 +675,6 @@ if __name__ == "__main__":
+ 
+     training_walltime = 0
+     print('starting training....')
+-    training_episode_returns = [] # simulated rewards (on training envs)
+     for ne in range(args.num_epochs):
+         t = time.time()
+ 
+@@ -703,17 +702,18 @@ if __name__ == "__main__":
+         # update TRAINING episode returns
+         train_returns = env_state.info["returned_episode_returns"]
+         mean_train_returns = train_returns[:, :args.num_agents].mean(axis=(0, 1))
+-        training_episode_returns.append(mean_train_returns)
++        metrics["training/mean_returned_episode_returns"] = mean_train_returns
++        print("Current Training Episode Return: ", training_episode_returns[-1])
+ 
+         # make TRAINING reward plot
+-        plt.clf()
+-        plt.plot(training_episode_returns)
+-        print("Current Training Episode Return: ", training_episode_returns[-1])
+-        plt.xlabel("Updates")
+-        plt.ylabel("Returns")
+-        plt.title("ICRL-FF=MPE_TAG_FACMAC")
+-        plt.savefig(f"TRAIN_icrl_ff_MPE_TAG_FACMAC_epoch{ne}.png")
+-        plt.close()
++        # plt.clf()
++        # plt.plot(training_episode_returns)
++        # print("Current Training Episode Return: ", training_episode_returns[-1])
++        # plt.xlabel("Updates")
++        # plt.ylabel("Returns")
++        # plt.title("ICRL-FF=MPE_TAG_FACMAC")
++        # plt.savefig(f"TRAIN_icrl_ff_MPE_TAG_FACMAC_epoch{ne}.png")
++        # plt.close()
+ 
+         # make EVAL reward plot
+         # plt.clf()

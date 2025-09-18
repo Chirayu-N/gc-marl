@@ -1,0 +1,104 @@
+diff --git a/__pycache__/evaluator.cpython-310.pyc b/__pycache__/evaluator.cpython-310.pyc
+index 31b9a81..3c0d9b2 100644
+Binary files a/__pycache__/evaluator.cpython-310.pyc and b/__pycache__/evaluator.cpython-310.pyc differ
+diff --git a/evaluator.py b/evaluator.py
+index f2e2d20..25db283 100644
+--- a/evaluator.py
++++ b/evaluator.py
+@@ -23,7 +23,6 @@ class CrlEvaluator():
+     def __init__(self, actor_step, eval_env, num_eval_envs, episode_length, key):
+         self._key = key
+         self._eval_walltime = 0.
+-        self._episode_returns: List[np.ndarray] = []
+         self._eval_env = eval_env
+         
+         eval_env = envs.training.EvalWrapper(eval_env)
+@@ -41,11 +40,6 @@ class CrlEvaluator():
+         self._generate_eval_unroll = jax.jit(generate_eval_unroll)
+         self._steps_per_unroll = episode_length * num_eval_envs
+ 
+-    @property
+-    def episode_returns(self):
+-        """Get the list of episode returns for plotting."""
+-        return self._episode_returns
+-
+     def run_evaluation(self, training_state, training_metrics, aggregate_episodes=True):
+         """Run one epoch of evaluation."""
+         self._key, unroll_key = jax.random.split(self._key)
+@@ -64,7 +58,6 @@ class CrlEvaluator():
+             # FIXME For now, just hardcode num_adversaries
+             num_adversaries = 3
+             mean_returns = returns[:, :num_adversaries].mean(axis=(0, 1))
+-            self._episode_returns.append(mean_returns)
+ 
+         epoch_eval_time = time.time() - t
+         metrics = {}
+@@ -85,6 +78,17 @@ class CrlEvaluator():
+                 }
+             )
+ 
++        # Track episode returns
++        if "returned_episode_returns" in eval_state.info:
++            returns = eval_state.info["returned_episode_returns"]
++            # Assuming the same structure as in the original code
++            # Adjust the slicing based on your specific environment setup
++            
++            # FIXME For now, just hardcode num_adversaries
++            num_adversaries = 3
++            mean_returns = returns[:, :num_adversaries].mean(axis=(0, 1))
++            metrics["eval/mean_returned_episode_returns"] = mean_returns
++
+         # We check in how many env there was at least one step where there was success
+         if "success" in eval_metrics.episode_metrics:
+             metrics["eval/episode_success_any"] = np.mean(
+@@ -97,4 +101,4 @@ class CrlEvaluator():
+         self._eval_walltime = self._eval_walltime + epoch_eval_time
+         metrics = {"eval/walltime": self._eval_walltime, **training_metrics, **metrics}
+ 
+-        return metrics, self._episode_returns
++        return metrics 
+diff --git a/train_crl_marl.py b/train_crl_marl.py
+index 13458a2..a149b32 100644
+--- a/train_crl_marl.py
++++ b/train_crl_marl.py
+@@ -54,7 +54,7 @@ class Args:
+ 
+     #environment specific arguments
+     env_id: str = "mpe_tag_facmac"
+-    episode_length: int = 1000
++    episode_length: int = 101 # 1000
+     # to be filled in runtime
+     obs_dim: int = 0
+     goal_start_idx: int = 0
+@@ -697,7 +697,7 @@ if __name__ == "__main__":
+         }
+ 
+         # update metrics, get EVAL episode returns
+-        metrics, eval_episode_returns = evaluator.run_evaluation(training_state, metrics)
++        # metrics, eval_episode_returns = evaluator.run_evaluation(training_state, metrics)
+         print(metrics)
+ 
+         # update TRAINING episode returns
+@@ -716,14 +716,14 @@ if __name__ == "__main__":
+         plt.close()
+ 
+         # make EVAL reward plot
+-        plt.clf()
+-        plt.plot(eval_episode_returns)
+-        print("Current Evaluation Episode Return: ", eval_episode_returns[-1])
+-        plt.xlabel("Updates")
+-        plt.ylabel("Returns")
+-        plt.title("ICRL-FF=MPE_TAG_FACMAC")
+-        plt.savefig(f"EVAL_icrl_ff_MPE_TAG_FACMAC_epoch{ne}.png")
+-        plt.close()
++        # plt.clf()
++        # plt.plot(eval_episode_returns)
++        # print("Current Evaluation Episode Return: ", eval_episode_returns[-1])
++        # plt.xlabel("Updates")
++        # plt.ylabel("Returns")
++        # plt.title("ICRL-FF=MPE_TAG_FACMAC")
++        # plt.savefig(f"EVAL_icrl_ff_MPE_TAG_FACMAC_epoch{ne}.png")
++        # plt.close()
+ 
+         if args.checkpoint:
+             # Save current policy and critic params.
